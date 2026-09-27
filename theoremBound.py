@@ -86,7 +86,6 @@ def extracted_bound(modulus, h, n):
 
 
 def ruzsa_baseline():
-    """A valid bound, independent of the target multiplicity g, for every n."""
     baseline = [INF] * (MAX_N + 1)
     for n in range(3, MAX_N + 1):
         p = next_prime_at_least(n + 1)
@@ -95,7 +94,6 @@ def ruzsa_baseline():
 
 
 def modulus_can_matter(modulus, baseline):
-    """Whether this modulus could match or improve the fixed baseline."""
     for h in range(1, MAX_G + 1):
         for n in range(h + 2, MAX_N + 1):
             if extracted_bound(modulus, h, n) <= baseline[n]:
@@ -104,7 +102,6 @@ def modulus_can_matter(modulus, baseline):
 
 
 def modulus_cutoff(baseline):
-    """First modulus that is strictly worse than the baseline everywhere."""
     upper = 1
     while modulus_can_matter(upper, baseline):
         upper *= 2
@@ -125,7 +122,6 @@ def keep_candidate(candidates, method, h, marks, modulus, cutoff):
 
 
 def enumerate_candidates(cutoff):
-    """Enumerate all usable parameter choices from the four theorems."""
     parameter_limit = math.isqrt(cutoff * MAX_G) + 2
     primes = primes_upto(parameter_limit)
     prime_powers = prime_powers_upto(parameter_limit)
